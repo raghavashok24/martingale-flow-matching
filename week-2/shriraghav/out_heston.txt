@@ -1,0 +1,81 @@
+
+======================================================================================
+HESTON: the market and the starting model
+======================================================================================
+spread added per period (the starting random walk's step sizes): [0.1021 0.1045 0.1069 0.1087]
+
+======================================================================================
+HESTON: the bar to beat
+======================================================================================
+
+======================================================================================
+HESTON: the neural loop
+======================================================================================
+pass    paths  dial    price  free money  market err  counting  retrained
+   1  200,000     1   30.995      5.4287      0.8022       59%           
+   1  200,000     2   30.589      0.2338      4.8253       72%           
+   2  300,000     1   29.998      2.7622      0.6979       56%           
+   2  300,000     2   30.078      0.2561      2.9559       61%           
+   3  300,000     1   29.582      1.5491      0.6091       44%           
+   3  300,000     2   29.759      0.2374      2.0195       46%        yes
+   4  300,000     1   29.333      1.1286      0.5922       98%           
+   4  300,000     2   29.464     -0.0287      1.4945       99%           
+   5  300,000     1   29.175      0.8255      0.6854       97%           
+   5  300,000     2   29.297      0.1994      1.0951       97%           
+   6  300,000     1   29.043      0.4053      0.6898       97%           
+   6  300,000     2   29.150     -0.0501      0.9820       97%           
+   7  300,000     1   29.055      0.3703      0.5943       96%           
+   7  300,000     2   29.139      0.1576      0.9448       96%           
+   8  300,000     1   28.960      0.3494      0.7046       96%           
+   8  300,000     2   29.020      0.0379      0.6809       96%           
+   9  300,000     1   28.951      0.2301      0.4976       96%           
+   9  300,000     2   29.006      0.1639      0.8097       95%           
+  10  300,000     1   28.954      0.1329      0.5333       95%           
+  10  300,000     2   29.005      0.0973      0.7646       95%           
+final generator trained (1319s in total)
+
+======================================================================================
+HESTON: the optional memoryless twin (spec section 6)
+======================================================================================
+twin trained
+
+======================================================================================
+HESTON: results
+======================================================================================
+model                              market err  free money  (trader)  counting
+fresh Heston sample (the floor)         0.238       0.040    -0.233      100%
+starting random walk                   13.520      -0.120    -0.181      100%
+independent draws                       0.210      30.110    29.724      100%
+comonotone                              0.210       6.554     6.760      100%
+Black-Scholes                          15.626      -0.031    -0.228      100%
+MFM final generator                     0.769       0.029    -0.037      100%
+MFM generator + one correction          0.580       0.282       nan       99%
+MFM twin, lean deleted                  0.939       0.069     0.107      100%
+MFM twin, lean subtracted               0.793       0.015     0.201      100%
+
+free money: rule-based trader out of sample (standard error about 0.06); (trader) = neural trader, hold-out
+
+prices                                  call at 100       asian call  up-and-out call         lookback          cliquet
+fresh Heston sample (the floor)               7.022            4.971            4.132            9.245           26.755
+starting random walk                          8.446            5.682            2.098           12.096           33.675
+independent draws                             7.017            2.897            3.954           13.640           55.112
+comonotone                                    7.017            5.504            4.390            7.036           14.070
+Black-Scholes                                 8.432            5.789            1.951           12.165           33.811
+MFM final generator                           7.135            4.974            3.894            9.963           28.945
+MFM generator + one correction                7.110            4.990            3.913            9.815           28.840
+MFM twin, lean deleted                        7.087            4.928            3.920            9.982           28.922
+MFM twin, lean subtracted                     7.130            4.963            3.955            9.912           28.954
+
+======================================================================================
+HESTON: pass mark and certificate inputs
+======================================================================================
+vs independent draws : market error 0.77 vs 0.21, free money 0.03 vs 30.11  ->  no worse on both and clearly better on one: yes
+vs comonotone        : market error 0.77 vs 0.21, free money 0.03 vs 6.55  ->  no worse on both and clearly better on one: yes
+vs Black-Scholes     : market error 0.77 vs 15.63, free money 0.03 vs -0.03  ->  no worse on both and clearly better on one: yes
+
+certificate inputs for a payoff with sensitivity L = 1: free money 0.029, market error 0.769
+first term L x T x free money = 0.118;  second term = L x omega(0.887), omega not yet fixed (Aarav, Day 5)
+
+real	28m53.085s
+user	75m30.463s
+sys	35m14.527s
